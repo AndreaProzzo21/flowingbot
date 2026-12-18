@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page not found — FlowingBot</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Absolute path: this page is served on any missing URL, so relative links would break -->
+<link rel="stylesheet" href="/style.css?v=7">
+<style>
+  body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+
+  .hero.err-hero {
+    flex: 1;
+    min-height: 0;
+    padding: clamp(130px, 18vh, 190px) 0 clamp(70px, 10vh, 110px);
+  }
+
+  .trace-wrap { max-width: 760px; margin-bottom: 44px; }
+
+  .trace {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+    text-align: left;
+  }
+
+  .trace li {
+    position: relative;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 16px 15px;
+    min-width: 0;
+  }
+
+  /* connector between steps: solid while the request flows, dashed where it breaks */
+  .trace li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+  .trace li:nth-child(3)::after { border-top-style: dashed; }
+
+  .trace li:last-child {
+    border-style: dashed;
+    border-color: var(--line-strong);
+    background: var(--paper-alt);
+  }
+
+  .trace-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .trace-path {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 720px) {
+    .trace { grid-template-columns: 1fr; gap: 22px; }
+    .trace li:not(:last-child)::after {
+      top: 100%;
+      left: 50%;
+      width: 0;
+      height: 22px;
+      border-top: none;
+      border-left: 1px solid var(--line-strong);
+    }
+    .trace li:nth-child(3)::after { border-left-style: dashed; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="site-nav">
+    <a href="/index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" fill="none">
+            <rect x="1" y="1" width="28" height="28" rx="7" stroke="#1E4FE0" stroke-width="1.4"/>
+            <path d="M7 20C10 20 10 10 15 10C20 10 20 20 23 20" stroke="#1E4FE0" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="23" cy="20" r="1.6" fill="#1E4FE0"/>
+        </svg>
+        <span class="brand-word">Flowing<span>Bot</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+        <a href="/about.html">About</a>
+        <a href="/index.html#lab">Lab</a>
+        <a href="/blog.html">Blog</a>
+        <a href="mailto:info@flowingbot.com" class="nav-cta">GET IN TOUCH</a>
+    </div>
+</nav>
+
+<header class="hero err-hero">
+    <div class="container hero-container">
+
+        <span class="eyebrow">Error 404</span>
+        <h1>This page <span>doesn’t exist</span>.</h1>
+        <p class="lede">The request reached the lab, but nothing lives at this address. The link may be mistyped, or the page may have moved.</p>
+
+        <div class="trace-wrap">
+            <ol class="trace" aria-label="Where the request stopped">
+                <li>
+                    <div class="trace-label"><span class="status-dot is-online"></span>Your browser</div>
+                    <span class="status-tag is-online">SENT</span>
+                </li>
+                <li>
+                    <div class="trace-label"><span class="status-dot is-online"></span>Cloudflare edge</div>
+                    <span class="status-tag is-online">REACHED</span>
+                </li>
+                <li>
+                    <div class="trace-label"><span class="status-dot is-online"></span>FlowingBot</div>
+                    <span class="status-tag is-online">REACHED</span>
+                </li>
+                <li>
+                    <div class="trace-label"><span class="status-dot"></span><span class="trace-path" id="path">This page</span></div>
+                    <span class="status-tag">NOT FOUND</span>
+                </li>
+            </ol>
+        </div>
+
+        <div class="hero-actions">
+            <a href="/index.html" class="btn btn-primary">Go to the home page</a>
+            <a href="/blog.html" class="btn btn-ghost">Read the blog</a>
+        </div>
+
+    </div>
+</header>
+
+<footer>
+    <div class="container footer-row">
+        <span class="footer-brand">© 2026 FLOWINGBOT LAB</span>
+        <div class="footer-right">
+            <a href="/privacy.html" class="footer-link">Privacy &amp; Cookies</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById("navToggle"), l = document.getElementById("navLinks");
+    if (t && l) t.addEventListener("click", function () {
+      var o = l.classList.toggle("is-open");
+      t.setAttribute("aria-expanded", o ? "true" : "false");
+    });
+    try {
+      var p = location.pathname + location.search;
+      if (p && p.length < 60) document.getElementById("path").textContent = p;
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>
